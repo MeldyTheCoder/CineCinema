@@ -1,9 +1,9 @@
-from logging.config import fileConfig
+from logging.config import fileConfig  # noqa: CPY001, INP001
 
+from backend.src.core import settings
+from backend.src.core.base.models import OrmModel
 from sqlalchemy import engine_from_config, pool
 
-import models
-import settings
 from alembic import context
 
 # this is the Alembic Config object, which provides
@@ -20,7 +20,7 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
-target_metadata = models.metadata
+target_metadata = OrmModel.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
@@ -67,7 +67,7 @@ def run_migrations_online() -> None:
 
     with connectable.connect() as connection:
         context.configure(
-            connection=connection, target_metadata=target_metadata
+            connection=connection, target_metadata=target_metadata,
         )
 
         with context.begin_transaction():
